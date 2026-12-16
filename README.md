@@ -26,7 +26,7 @@ I am not associated with Prodigy Education or any associates/subsidiaries.
 There are also various forks of this repository, you can check them out if you get the chance. I can not guarentee the quality of play
 as much as I can here, but I can say they have some cool stuff you might like.
 
-https://github.com/Daboss7173/Daboss7173.github.io/network/members
+https://github.com/Toonigy/toonigy.github.io/network/members
 
 If there is a bug in this repository, be sure to make a well-formatted issue about it. I'll try to fix it as soon as I can.
 
@@ -40,7 +40,7 @@ so beware!
 
 First thing you have to do is get to the version selection. The following link will do just that:
 
-[https://daboss7173.github.io/oldprodigy/select](https://daboss7173.github.io/oldprodigy/select)
+[https://toonigy.github.io/oldprodigy/select](https://toonigy.github.io/oldprodigy/select)
 
 Once you're there all you have to do is select a version, which will take you to the Old Prodigy login page. You don't have to worry
 about logging in though. All you really have to do at this point is make your wizard!
