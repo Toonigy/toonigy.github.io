@@ -60,27 +60,37 @@
             height: 100%;
         }
         
-        .full-nav-button {
-            border: 1px solid #596ED9;
-            border-top: none;
-            font-weight: bold;
-            color: #f89825;
-            margin-top: 0;
-            font-size: 1.3em;
-            padding: 10px 10px;
-            height: 100%;
-            width: 100%;
-            background-color: #6579DC;
-            color: white;
-        }
-        
-        .full-nav-button:hover {
-            background: none;
-            background-color: #596ED9;
-            border: none;
-            color: #f2f2f2;
-            box-shadow: none;
-        }
+.full-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin-top: 0;
+    padding: 12px 16px;
+    
+    background-color: #6579DC;
+    color: #ffffff;
+    border: 1px solid #596ED9;
+    border-top: none;
+    
+    font-size: 1.3em;
+    font-weight: 700;
+    text-decoration: none; /* Useful if applied to <a> tags */
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.full-nav-button:hover {
+    background-color: #596ED9;
+    border-color: #4A5EC4; /* Keeps border width intact so layout doesn't jump */
+    color: #f2f2f2;
+}
+
+.full-nav-button:focus-visible {
+    outline: 3px solid #f89825; /* Uses your accent orange for keyboard accessibility */
+    outline-offset: -3px;
+}
         
         .announcement {
             margin-bottom: 0;
@@ -135,11 +145,33 @@
             display: none;
         }
         
-        #first-loading-screen {
-            height: 100%;
-            width: 100%;
-            background: linear-gradient(0deg, rgba(248,208,148,1) 0%, rgba(252,181,118,1) 100%);
-        }
+#first-loading-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background-color: #f8d094;
+    background: linear-gradient(0deg, rgba(248, 208, 148, 1) 0%, rgba(252, 181, 118, 1) 100%);
+    opacity: 1;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 9999;
+}
+
+#first-loading-screen.is-loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
         
         .alert {
             margin-top: 0;
@@ -152,124 +184,233 @@
             color: #8A6D3B;
         }
 		
-		.login-options-panel {
-			border: 41px solid;
-			border-image-source: url("https://sso-cdn.prodigygame.com/assets/paper-fe78c9177081028bf4f3948e3da96d36858e5b8d396b563d2254843849e3eedf.png");
-			border-image-slice: 40 fill;
-			border-image-width: 40px;
-			border-image-repeat: repeat;
-			width: 100%;
-			max-width: 360px;
-			margin: 240px auto;
-			border-width: 29px;
-			display: none;
-		}
+.login-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.login-options-panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 16px 20px;
+
+    border: 29px solid transparent;
+    border-image-source: url("https://sso-cdn.prodigygame.com/assets/paper-fe78c9177081028bf4f3948e3da96d36858e5b8d396b563d2254843849e3eedf.png");
+    border-image-slice: 40 fill;
+    border-image-width: 40px;
+    border-image-repeat: round;
+
+    filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.35));
+}
+
+.login-options-panel.is-visible {
+    display: flex;
+}
+
+/* Override the bottom margin on the last button so vertical spacing stays even */
+.login-options-panel .game-button {
+    width: 100%;
+    margin-bottom: 0;
+}
 		
-		.game-button {
-			display: inline-flex;
-			justify-content: stretch;
-			padding: 0;
-			box-sizing: border-box;
-			border: 2px solid #363636;
-			box-shadow: 0 4px 0 0 rgba(37,21,45,0.5);
-			border-radius: 7px;
-			font-family: 'Paytone One', sans-serif;
-			text-decoration: none;
-			min-width: 300px;
-			margin-bottom: 10px;
-		}
+.game-button {
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: min(300px, 100%);
+    margin: 0 0 10px;
+    padding: 0;
 
-		.game-button:hover {
-			text-decoration: none
-		}
+    border: 2px solid #363636;
+    border-radius: 7px;
+    box-shadow: 0 4px 0 0 rgba(37, 21, 45, 0.5);
 
-		.game-button-inner {
-			flex-grow: 1;
-			text-align: center;
-			margin: 4px;
-			border-radius: 4px;
-			padding: 6px 10px 7px;
-			font-size: 18px;
-			line-height: 1.22
-		}
+    font-family: 'Paytone One', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.game-button:hover {
+    text-decoration: none;
+    filter: brightness(1.05);
+}
+
+.game-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 rgba(37, 21, 45, 0.5);
+}
+
+.game-button:focus-visible {
+    outline: 3px solid #f89825;
+    outline-offset: 2px;
+}
+
+.game-button-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    margin: 4px;
+    padding: 6px 12px 7px;
+    border-radius: 4px;
+
+    font-size: 18px;
+    line-height: 1.22;
+    text-align: center;
+}
 		
-		.game-button-sapphire {
-			background-image: linear-gradient(to bottom, #45a0dd, #4162c0);
-			color: white
-		}
+.game-button-sapphire {
+    background-color: #4162c0;
+    background-image: linear-gradient(to bottom, #45a0dd, #4162c0);
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(25, 42, 96, 0.75);
+}
 
-		.game-button-sapphire .game-button-inner {
-			background-image: linear-gradient(to bottom, #4887d5, #45addc)
-		}
+.game-button-sapphire .game-button-inner {
+    background-color: #4887d5;
+    background-image: linear-gradient(to bottom, #4887d5, #45addc);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -1px 0 rgba(26, 48, 110, 0.35);
+}
 
-		.game-button-sapphire:hover {
-			background-image: linear-gradient(to bottom, #477cc9, #303c80);
-			color: white
-		}
+.game-button-sapphire:hover {
+    background-color: #303c80;
+    background-image: linear-gradient(to bottom, #477cc9, #303c80);
+    color: #ffffff;
+}
 
-		.game-button-sapphire:hover .game-button-inner {
-			background-image: linear-gradient(to bottom, #3659ba, #4883cf)
-		}
+.game-button-sapphire:hover .game-button-inner {
+    background-color: #3659ba;
+    background-image: linear-gradient(to bottom, #3659ba, #4883cf);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(20, 34, 82, 0.45);
+}
 
-		.game-button-sapphire:active {
-			background-image: linear-gradient(to bottom, #4160be, #45abdb)
-		}
+.game-button-sapphire:active {
+    background-color: #45abdb;
+    background-image: linear-gradient(to bottom, #4160be, #45abdb);
+    color: #f4f9ff;
+}
 
-		.game-button-sapphire:active .game-button-inner {
-			background-image: linear-gradient(to bottom, #45b1de, #4886d4)
-		}
+.login-panel-title {
+    margin: 0 0 4px;
+    padding: 0 6px;
 
-		.game-button-emerald {
-			background-image: linear-gradient(to bottom, #68d376, #236366);
-			color: white
-		}
+    font-family: 'Paytone One', sans-serif;
+    font-size: clamp(1.35rem, 4vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
 
-		.game-button-emerald .game-button-inner {
-			background-image: linear-gradient(to bottom, #1da38a, #5ec38a)
-		}
+    color: #f89825;
+    -webkit-text-stroke: 1.25px #363636;
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 rgba(54, 54, 54, 0.35);
+}
 
-		.game-button-emerald:hover {
-			background-image: linear-gradient(to bottom, #1b9885, #174160);
-			color: white
-		}
+.game-button-sapphire:active .game-button-inner {
+    background-color: #4886d4;
+    background-image: linear-gradient(to bottom, #45b1de, #4886d4);
+    box-shadow: inset 0 2px 3px rgba(20, 34, 82, 0.45);
+}
 
-		.game-button-emerald:hover .game-button-inner {
-			background-image: linear-gradient(to bottom, #266a70, #1d9c88)
-		}
+/* --- Emerald --- */
+.game-button-emerald {
+    background-color: #236366;
+    background-image: linear-gradient(to bottom, #68d376, #236366);
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(18, 58, 66, 0.8);
+}
 
-		.game-button-emerald:active {
-			background-image: linear-gradient(to bottom, #226167, #77d686)
-		}
+.game-button-emerald .game-button-inner {
+    background-color: #1da38a;
+    background-image: linear-gradient(to bottom, #1da38a, #5ec38a);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -1px 0 rgba(18, 62, 64, 0.35);
+}
 
-		.game-button-emerald:active .game-button-inner {
-			background-image: linear-gradient(to bottom, #66c88a, #1a967d)
-		}
-		
-		.game-button-ruby {
-			background-image: linear-gradient(to bottom, #ef6c6e, #ab3a49);
-			color: white
-		}
+.game-button-emerald:hover {
+    background-color: #174160;
+    background-image: linear-gradient(to bottom, #1b9885, #174160);
+    color: #ffffff;
+}
 
-		.game-button-ruby .game-button-inner {
-			background-image: linear-gradient(to bottom, #dd4658, #f67071)
-		}
+.game-button-emerald:hover .game-button-inner {
+    background-color: #266a70;
+    background-image: linear-gradient(to bottom, #266a70, #1d9c88);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(14, 42, 54, 0.45);
+}
 
-		.game-button-ruby:hover {
-			background-image: linear-gradient(to bottom, #d0445a, #6e2843);
-			color: white
-		}
+.game-button-emerald:active {
+    background-color: #77d686;
+    background-image: linear-gradient(to bottom, #226167, #77d686);
+    color: #f4fff7;
+}
 
-		.game-button-ruby:hover .game-button-inner {
-			background-image: linear-gradient(to bottom, #ad3e4f, #ee475b)
-		}
+.game-button-emerald:active .game-button-inner {
+    background-color: #1a967d;
+    background-image: linear-gradient(to bottom, #66c88a, #1a967d);
+    box-shadow: inset 0 2px 3px rgba(14, 42, 54, 0.45);
+}
 
-		.game-button-ruby:active {
-			background-image: linear-gradient(to bottom, #a33240, #f86668)
-		}
+/* --- Ruby --- */
+.game-button-ruby {
+    background-color: #ab3a49;
+    background-image: linear-gradient(to bottom, #ef6c6e, #ab3a49);
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(88, 22, 36, 0.8);
+}
 
-		.game-button-ruby:active .game-button-inner {
-			background-image: linear-gradient(to bottom, #f87272, #dc4456)
-		}
+.game-button-ruby .game-button-inner {
+    background-color: #dd4658;
+    background-image: linear-gradient(to bottom, #dd4658, #f67071);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -1px 0 rgba(92, 24, 38, 0.35);
+}
+
+.game-button-ruby:hover {
+    background-color: #6e2843;
+    background-image: linear-gradient(to bottom, #d0445a, #6e2843);
+    color: #ffffff;
+}
+
+.game-button-ruby:hover .game-button-inner {
+    background-color: #ad3e4f;
+    background-image: linear-gradient(to bottom, #ad3e4f, #ee475b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(65, 16, 30, 0.45);
+}
+
+.game-button-ruby:active {
+    background-color: #f86668;
+    background-image: linear-gradient(to bottom, #a33240, #f86668);
+    color: #fff5f6;
+}
+
+.game-button-ruby:active .game-button-inner {
+    background-color: #dc4456;
+    background-image: linear-gradient(to bottom, #f87272, #dc4456);
+    box-shadow: inset 0 2px 4px rgba(65, 16, 30, 0.5);
+}
     </style>
 </head>
 <script id="advanced-modal-base-template" type="text/x-handlebars-template">
@@ -430,19 +571,21 @@
 			height: 100%;
 			width: 100%;
 		">
-			<div id='login-options' class="login-options-panel">
-				<button name="button" type="submit" class="game-button game-button-sapphire" onclick="LoadCharacter();">
-				  <span class="game-button-inner">Load Character</span>
-				</button>
-				<button name="button" type="submit" class="game-button game-button-ruby" onclick="OfflineMode();">
-				  <span class="game-button-inner">Offline Mode</span>
-				</button>
-				<button name="button" type="submit" class="game-button game-button-emerald" onclick="NewWizard();">
-				  <span class="game-button-inner">New Wizard</span>
-				</button>
-			</div>
-		</div>
+<div id="login-container" class="login-container">
+    <div id="login-options" class="login-options-panel is-visible">
+        <h1 class="login-panel-title">OLD PRODIGY 3-15-3</h1>
+
+        <button type="button" class="game-button game-button-sapphire" onclick="LoadCharacter();">
+            <span class="game-button-inner">Load Character</span>
+        </button>
+        <button type="button" class="game-button game-button-ruby" onclick="OfflineMode();">
+            <span class="game-button-inner">Offline Mode</span>
+        </button>
+        <button type="button" class="game-button game-button-emerald" onclick="NewWizard();">
+            <span class="game-button-inner">New Wizard</span>
+        </button>
     </div>
+</div>
 
     <div id="membership-flow"></div>
     <script src="./js/lodash.min.js"></script>
