@@ -1,4 +1,4 @@
-# Daboss7173.github.io
+# Toonigy.github.io
 
 This is essentially one of my many creative outlets. This was originally meant to just host all of my coding stuff, but it's
 essentially turned into "The Old Prodigy Website" - so yeah.
